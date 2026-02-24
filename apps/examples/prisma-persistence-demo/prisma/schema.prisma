@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+/// Stores onboarding flow state for each user.
+/// In production with Postgres, you would use `Json` type for stateData
+/// and add a relation to your User model (e.g. from Better Auth).
+model OnboardingState {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  stateData Json?
+  updatedAt DateTime @updatedAt
+
+  @@map("onboarding_state")
+}
